@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Work">
 <link rel="manifest" href="manifest.json">
 <title>Work</title>
-<link rel="icon" href="favicon.ico?v=20261129_0613" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_0613">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_0613">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_0613">
+<link rel="icon" href="favicon.ico?v=20261129_0626" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_0626">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_0626">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_0626">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -712,7 +712,7 @@ import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
 import { getStorage, ref as sref, uploadBytes, getDownloadURL }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
 
-const BUILD = '20261129_0613';
+const BUILD = '20261129_0626';
 const PAGE = 80;
 
 // Workout 과 같은 프로젝트. 계정이 하나라 큐도 하나로 둔다.
@@ -1157,6 +1157,10 @@ document.addEventListener('click', async e => {
   if(e.target.closest('[data-kfold]')){ document.body.classList.toggle('kopen'); return; }
   // PIPELINE 칸 → 영업 각 목록 시트
   if(e.target.closest('[data-kpi="pipe"]')){ pipeSheet = true; drawPipe(); return; }
+  // WATCHLIST 칸 → Watchlist 탭
+  if(e.target.closest('[data-kpi="watch"]')){
+    TAB = 'watch'; document.querySelectorAll('.tb').forEach(x => x.classList.toggle('on', x.dataset.t === 'watch'));
+    kpi(); render(); window.scrollTo(0, 0); return; }
   const prow = e.target.closest('[data-prow]');
   if(prow){ if(!e.target.closest('a')) prow.classList.toggle('open'); return; }
 
@@ -4063,7 +4067,7 @@ function kpi(){
   }catch(x){}
 
   const cell = (v, lb, sub, hi, attr) =>
-    '<div' + (hi ? ' class="hi' + (attr ? ' tap' : '') + '"' : '') + (attr ? ' ' + attr : '') +
+    '<div' + ((hi || attr) ? ' class="' + [hi ? 'hi' : '', attr ? 'tap' : ''].filter(Boolean).join(' ') + '"' : '') + (attr ? ' ' + attr : '') +
     '><b>' + v + '</b><i>' + lb + '</i>' +
     (sub ? '<em>' + sub + '</em>' : '') + '</div>';
 
@@ -4072,7 +4076,7 @@ function kpi(){
     (DATA.orig && DATA.orig.n != null
       ? cell(DATA.orig.n, 'Pipeline', '영업 각' + (DATA.orig.late ? ' · 기한 경과 ' + DATA.orig.late : ''), true, 'data-kpi="pipe"')
       : cell(n.live, 'Pipeline', '쿠킹 중', true)) +
-    cell(n.watch, 'Watchlist', '관심 등록') +
+    cell(n.watch, 'Watchlist', '관심 등록', false, 'data-kpi="watch"') +
     cell((D.exit || 0).toLocaleString(), 'Exit Due', '보유 5년+') +
     cell(cdue, 'Contact Due', '목표 주기 초과');
 
@@ -4124,7 +4128,8 @@ function kpi(){
   if(pipeSheet) drawPipe();
   const ex = $('kpi2');
   if(ex){
-    ex.innerHTML = extra; ex.style.display = extra ? '' : 'none';
+    // 탭별 둘째 줄은 쓰이지 않아 내렸다 (2026-11-29). extra 계산은 남겨 둔다.
+    ex.innerHTML = ''; ex.style.display = 'none';
     ex.classList.toggle('k5', ex.children.length === 5);
   }
 }
