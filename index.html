@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Work">
 <link rel="manifest" href="manifest.json">
 <title>Work</title>
-<link rel="icon" href="favicon.ico?v=20261129_0639" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_0639">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_0639">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_0639">
+<link rel="icon" href="favicon.ico?v=20261129_0738" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_0738">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_0738">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_0738">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -68,6 +68,53 @@ h1{font-size:26px;font-weight:600;margin:0 0 4px;letter-spacing:-0.03em}
   font-variant-numeric:tabular-nums}
 @media(max-width:540px){.kpi b{font-size:22px}}
 .kpi div.hi{border-color:var(--acc)}
+/* Watchlist 통합 — Origination + 관심 자산 */
+.wf{margin:0 0 12px}
+.wf .chip i{font-style:normal;opacity:.7;margin-left:5px}
+.wsec{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:4px 15px 8px;margin:0 0 12px}
+.wsech{display:flex;align-items:baseline;gap:8px;padding:10px 0 4px}
+.wsech b{font-size:15px;font-weight:600}
+.wsech em{font-style:normal;font:500 11px "JetBrains Mono","SF Mono",monospace;color:var(--mut)}
+.wsech span{margin-left:auto;font-size:11.5px;color:var(--dim)}
+.wrow{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:12px 0;border-top:1px solid var(--hair)}
+.wsech+.wrow,.whd+.wrow{border-top:none}
+.wnm{font-size:14.5px;font-weight:600;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.wnm small{font-weight:400;font-size:11.5px;color:var(--dim);margin-left:6px}
+.wmet{font:500 11.5px "JetBrains Mono","SF Mono",monospace;color:var(--mut);text-align:right;white-space:nowrap;line-height:1.3;font-variant-numeric:tabular-nums}
+.wmet b{display:block;font-size:14px;font-weight:600;color:var(--fg)}
+.wtags{grid-column:1/3;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.wnx{grid-column:1/3;font-size:12.5px;line-height:1.5;color:var(--fg);opacity:.75;min-width:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wnx b{font-weight:600}
+.wnx.miss{opacity:.45}
+.wacts{grid-column:1/3;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wreg{font:500 10.5px "JetBrains Mono","SF Mono",monospace;color:var(--dim);white-space:nowrap;margin-right:2px}
+.stg{font:600 10.5px "JetBrains Mono","SF Mono",monospace;letter-spacing:.04em;padding:2px 8px;border-radius:5px;
+  border:1px solid var(--acc);color:var(--acc);background:transparent;cursor:pointer}
+.stg::after{content:' \25BE';opacity:.7}
+.pick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;margin-top:2px;
+  border:1px solid var(--bd);border-radius:9px;background:var(--card2)}
+.pick .lb{font:500 10px "JetBrains Mono","SF Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.pick button{font:500 11px "JetBrains Mono","SF Mono",monospace;padding:5px 10px;border-radius:6px;border:1px solid var(--bd);
+  background:transparent;color:var(--fg);cursor:pointer}
+.pick button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
+.pick button.out{color:var(--mut);border-style:dashed}
+.pick .hint{flex-basis:100%;font-size:11.5px;color:var(--mut);line-height:1.5}
+.unw{margin-top:6px;border-top:1px solid var(--hair)}
+.unw>summary{list-style:none;cursor:pointer;padding:10px 0 4px;font:500 10.5px "JetBrains Mono","SF Mono",monospace;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.unw>summary::-webkit-details-marker{display:none}
+.unw .wrow{opacity:.7}
+.whd{display:none}
+@media(min-width:700px){
+  .wo .wrow,.wo .whd{grid-template-columns:minmax(200px,1.2fr) minmax(170px,1fr) 2fr auto;align-items:start;gap:4px 16px}
+  .wo .wtags{grid-column:2;grid-row:1}.wo .wnx{grid-column:3;grid-row:1}.wo .wacts{grid-column:4;grid-row:1;justify-content:flex-end;flex-wrap:nowrap}
+  .wp .wrow,.wp .whd{grid-template-columns:minmax(200px,1.2fr) 90px minmax(170px,1fr) 2fr auto;align-items:start;gap:4px 16px}
+  .wp .wmet{grid-column:2;grid-row:1;text-align:left}.wp .wtags{grid-column:3;grid-row:1}.wp .wnx{grid-column:4;grid-row:1}
+  .wp .wacts{grid-column:5;grid-row:1;justify-content:flex-end;flex-wrap:nowrap}
+  .whd{display:grid;padding:6px 0 2px;font:500 10px "JetBrains Mono","SF Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .pick{grid-row:2}
+}
 /* 폰·아이패드 — KPI 는 한 줄 요약으로 접고 누르면 연다 */
 .kpisum{display:none}
 @media(max-width:1100px){
@@ -712,7 +759,7 @@ import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
 import { getStorage, ref as sref, uploadBytes, getDownloadURL }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
 
-const BUILD = '20261129_0639';
+const BUILD = '20261129_0738';
 const PAGE = 80;
 
 // Workout 과 같은 프로젝트. 계정이 하나라 큐도 하나로 둔다.
@@ -741,6 +788,7 @@ let PER1 = {}, PER2 = {}, PCOL = 'person', CFG = {}, PER_IDX = {};
 let cadOpen = null, cadSheet = null, fnKind = 'meet', fnPeople = [], fnQuick = true;
 let fnPlan = false, fnDate = '';        // 예정 모드 · 선택한 일자
 let DEALS = null, dealOpen = null, dealQ = '', dealMode = 'gp';
+let WF = 'all', STG_OPEN = null;   // Watchlist 필터 · 펼친 Stage 선택
 // GP 목록 정렬 — 기기마다 기억한다. 기본은 서버 순서(최장 보유)와 같다.
 let dealSort = (() => { try{ return localStorage.getItem('dealSort') || 'mx'; }catch(x){ return 'mx'; } })();
 // 저녁·미팅·골프는 같은 무게다 — 반나절을 통째로 쓰고 사적 대화가 섞인다.
@@ -899,8 +947,13 @@ const enqueue = (kind, payload) => USER
 const stOf = c => (STATE[c] && STATE[c].st) || 'new';
 // PE 포트폴리오 자산은 상장 코드가 없다. STATE 안에 'pe|GP|자산' 키로 따로 산다.
 const peKey = (gp, nm) => 'pe|' + (gp || '') + '|' + (nm || '');
-const peWatch = () => Object.keys(STATE).filter(k => k.indexOf('pe|') === 0 && STATE[k] && STATE[k].st === 'watch')
-  .map(k => Object.assign({k}, STATE[k])).sort((a, b) => (b.hy || 0) - (a.hy || 0));
+const peBy = st => Object.keys(STATE).filter(k => k.indexOf('pe|') === 0 && STATE[k] && STATE[k].st === st)
+  .map(k => Object.assign({k}, STATE[k]));
+const peWatch = () => peBy('watch').sort((a, b) => (b.hy || 0) - (a.hy || 0));
+const peOff = () => peBy('off').sort((a, b) => String(b.off_at || '').localeCompare(String(a.off_at || '')));
+// 한 번이라도 손댄 자산 — Exit Due 검토 수에 쓴다 (등록·해제·Origination 으로 넘김)
+const peSeen = () => Object.keys(STATE).filter(k => k.indexOf('pe|') === 0 && STATE[k] &&
+  ['watch', 'off', 'idea'].indexOf(STATE[k].st) >= 0).map(k => STATE[k]);
 const SLBL = {new:'신규',live:'PIPELINE',watch:'WATCHLIST',seen:'검토',drop:'제외'};
 const SORD = ['new','live','watch','seen','drop'];   // 상태 버튼 순서
 
@@ -919,40 +972,20 @@ const FILTS = [['all','전체'],['new','미검토'],['watch','관심'],['seen','
 function rebuild(){
   const q = ($('q').value||'').trim().toLowerCase();
   let rows = DATA.companies;
-  if (TAB==='watch') rows = rows.filter(r=>['watch','live'].indexOf(stOf(r.c))>=0);
+  if (TAB==='watch') rows = (WF==='orig'||WF==='pe') ? [] : rows.filter(r=>['watch','live'].indexOf(stOf(r.c))>=0);
   else if (FILT==='nodrop') rows = rows.filter(r=>stOf(r.c)!=='drop');
   else if (FILT!=='all') rows = rows.filter(r=>stOf(r.c)===FILT);
   if (q) rows = rows.filter(r=>r.n.toLowerCase().includes(q)||(r.s||'').includes(q));
   view = rows.slice().sort(SORTS.find(s=>s[0]===SORT)[2]);
   shown = 0; $('list').innerHTML='';
-  let pe = [];
-  if (TAB==='watch'){
-    pe = peWatch();
-    if (q) pe = pe.filter(x => ((x.n||'') + ' ' + (x.gp||'')).toLowerCase().includes(q));
-  }
-  $('cnt').textContent = view.length.toLocaleString()+'사'+(pe.length?' · PE 자산 '+pe.length+'건':'')+(q?' · "'+q+'"':'');
+  $('cnt').textContent = (TAB==='watch' ? '상장사 ' : '') + view.length.toLocaleString()+'사'+(q?' · "'+q+'"':'');
   page();
-  if (pe.length) $('list').insertAdjacentHTML('afterbegin', peBlock(pe));
-  else if (TAB==='watch' && !view.length) $('list').innerHTML =
-    '<div class="empty">관심 등록이 없습니다. Screening 에서 WATCHLIST 를, Deals 의 자산 행에서 Watchlist 를 누르세요.</div>';
-}
-function peBlock(pe){
-  const row = x => {
-    const ch = [];
-    if(x.fund) ch.push(x.fund);
-    if(x.stake != null && x.stake !== '') ch.push('지분 ' + x.stake + '%');
-    if(x.val) ch.push(Number(x.val).toLocaleString() + '억');
-    if(x.at) ch.push('등록 ' + x.at);
-    return '<div class="drow" data-drow="1" style="grid-template-columns:1fr auto">' +
-      '<div class="dnm">' + esc(x.n) + (x.gp ? '<small>' + esc(x.gp) + '</small>' : '') + '</div>' +
-      '<div class="dhold">' + (x.hy != null ? '<b>' + x.hy + '년</b><small>보유</small>' : '') + '</div>' +
-      '<div class="dchips" style="grid-column:1/3">' + ch.map(c => '<span class="dch">' + esc(c) + '</span>').join('') + '</div>' +
-      '<div class="dacts" style="grid-column:1/3">' +
-        '<button class="ab p" data-idea2="' + esc(x.n) + '" data-ang="' + esc(x.ang || '') + '">+ Idea</button>' +
-        '<button class="ab" data-pex="' + esc(x.k) + '">Watchlist 해제</button></div></div>';
-  };
-  return '<div class="card" style="margin-bottom:10px"><div class="lbl" style="margin:0 0 4px">PE 포트폴리오 <em>' +
-    pe.length + '건 · Deals 에서 올린 자산</em></div><div class="drows">' + pe.map(row).join('') + '</div></div>';
+  if (TAB==='watch'){
+    $('list').insertAdjacentHTML('afterbegin', '<div id="wh"></div>');
+    drawWH();
+    if (!view.length) $('list').querySelectorAll(':scope > .empty').forEach(x => x.remove());
+    else if (WF==='all'||WF==='co') $('wh').insertAdjacentHTML('beforeend', '<div class="lbl" style="margin:14px 0 6px">상장사 <em>Screening 에서 고른 회사 · 누르면 재무·공시</em></div>');
+  }
 }
 function page(){
   const frag=document.createDocumentFragment(), end=Math.min(shown+PAGE,view.length);
@@ -1155,13 +1188,33 @@ document.addEventListener('click', async e => {
   // 시트 닫기
   // 시트는 여러 종류다. 하나라도 남겨 두면 닫기를 눌러도 그대로 다시 그려진다.
   if(e.target.closest('[data-shx]')){ cadSheet = null; pcSheet = null; logSheet = null; rvEdit = null; mgSheet = null; pkSheet = null; crSheet = null;
-    if(pipeSheet || exitSheet){ pipeSheet = false; exitSheet = false; drawPipe(); return; }   // 스캔 탭에서는 render() 가 panes 를 비우므로 따로 닫는다
+    if(exitSheet){ exitSheet = false; drawPipe(); return; }   // 스캔 탭에서는 render() 가 panes 를 비우므로 따로 닫는다
     render(); return; }
 
   // 폰·아이패드 KPI 접기·펴기
   if(e.target.closest('[data-kfold]')){ document.body.classList.toggle('kopen'); return; }
-  // PIPELINE 칸 → 영업 각 목록 시트
-  if(e.target.closest('[data-kpi="pipe"]')){ pipeSheet = true; drawPipe(); return; }
+  if(e.target.closest('[data-kpi="pipe"]')){ WF = 'orig'; goWatch(); return; }
+  // Watchlist 필터 칩
+  const wf = e.target.closest('[data-wf]');
+  if(wf){ WF = wf.dataset.wf; STG_OPEN = null; if(DATA) rebuild(); return; }
+  // Stage 칩 → 선택 줄 열고 닫기
+  const sg = e.target.closest('[data-stg]');
+  if(sg){ STG_OPEN = (STG_OPEN === sg.dataset.stg) ? null : sg.dataset.stg; drawWH(); return; }
+  // Stage 선택 → 즉시 반영(STATE) + PC가 노트 stage 수정(orig_inbox kind=stage)
+  const ss = e.target.closest('[data-stset]');
+  if(ss){ if(!USER) return needLogin();
+    const t = ss.dataset.stt, k = ss.dataset.stset;
+    const it = ((DATA.orig && DATA.orig.items) || []).find(x => x.t === t);
+    if(it && ogStage(it) === k){ STG_OPEN = null; drawWH(); return; }
+    STATE['og|' + t] = {stage: k, at: todayStr()}; saveState();
+    try{ await enqueue('stage', {note: t, title: (it && it.tg) || t, stage: k}); }
+    catch(err){ alert('stage 저장 실패 — ' + err.message); }
+    STG_OPEN = null; drawWH(); kpi(); return; }
+  // 해제한 PE 자산 되살리기
+  const pr = e.target.closest('[data-pere]');
+  if(pr){ if(!USER) return needLogin();
+    const v = STATE[pr.dataset.pere]; if(v){ v.st = 'watch'; v.at = todayStr(); delete v.off_at; }
+    saveState(); kpi(); drawWH(); return; }
   // EXIT DUE 칸 → 엑싯 검토 시트
   if(e.target.closest('[data-kpi="exit"]')){ exitSheet = true; drawPipe(); return; }
   // CONTACT DUE 칸 → Cadence 조직 보기, 경과순 (컨택 필요가 맨 위)
@@ -1170,11 +1223,7 @@ document.addEventListener('click', async e => {
     document.querySelectorAll('.tb').forEach(x => x.classList.toggle('on', x.dataset.t === 'cad'));
     kpi(); render(); window.scrollTo(0, 0); return; }
   // WATCHLIST 칸 → Watchlist 탭
-  if(e.target.closest('[data-kpi="watch"]')){
-    TAB = 'watch'; document.querySelectorAll('.tb').forEach(x => x.classList.toggle('on', x.dataset.t === 'watch'));
-    kpi(); render(); window.scrollTo(0, 0); return; }
-  const prow = e.target.closest('[data-prow]');
-  if(prow){ if(!e.target.closest('a')) prow.classList.toggle('open'); return; }
+  if(e.target.closest('[data-kpi="watch"]')){ WF = 'all'; goWatch(); return; }
 
   // 담은 항목 지움 — 큐 문서만 지운다. vault 에 이미 만들어진 노트는 손대지 않는다.
   const qd = e.target.closest('[data-qdel]');
@@ -1374,7 +1423,7 @@ document.addEventListener('click', async e => {
   // 각 담기 — Ideas 탭으로 넘기고 대상·각을 미리 채운다 (PEF 포트폴리오 자산도 파이프라인에 넣는 길)
   const i2 = e.target.closest('[data-idea2]');
   if(i2){
-    ideaPrefill = i2.dataset.idea2; ideaAngle = i2.dataset.ang || ''; TAB = 'idea';
+    ideaPrefill = i2.dataset.idea2; ideaAngle = i2.dataset.ang || ''; ideaPeKey = i2.dataset.pk || ''; TAB = 'idea';
     document.querySelectorAll('.tb').forEach(x => x.classList.toggle('on', x.dataset.t === 'idea'));
     render();
     if($('id-t')) $('id-t').value = ideaPrefill;
@@ -1386,7 +1435,9 @@ document.addEventListener('click', async e => {
   const pw = e.target.closest('[data-pew]');
   if(pw){ if(!USER) return needLogin();
     const k = peKey(pw.dataset.gp, pw.dataset.pew);
-    if(STATE[k] && STATE[k].st === 'watch'){ delete STATE[k]; pw.classList.remove('on'); pw.classList.add('p'); pw.textContent = 'Watchlist'; }
+    if(STATE[k] && STATE[k].st === 'idea') return;   // 이미 Origination 으로 넘어간 자산
+    if(STATE[k] && STATE[k].st === 'watch'){ STATE[k].st = 'off'; STATE[k].off_at = todayStr();
+      pw.classList.remove('on'); pw.classList.add('p'); pw.textContent = 'Watchlist · 해제 ' + md(STATE[k].off_at); }
     else{
       STATE[k] = {st:'watch', n: pw.dataset.pew, gp: pw.dataset.gp || '', at: todayStr(), ang: pw.dataset.ang || ''};
       if(pw.dataset.hy !== '') STATE[k].hy = Number(pw.dataset.hy);
@@ -1399,7 +1450,8 @@ document.addEventListener('click', async e => {
   // Watchlist 탭의 PE 자산 해제
   const px = e.target.closest('[data-pex]');
   if(px){ if(!USER) return needLogin();
-    delete STATE[px.dataset.pex]; saveState(); kpi(); if(DATA) rebuild(); return; }
+    const v = STATE[px.dataset.pex]; if(v){ v.st = 'off'; v.off_at = todayStr(); }
+    saveState(); kpi(); drawWH(); return; }
 
   // Deals 모드 칩
   const dm = e.target.closest('[data-dm]');
@@ -1790,13 +1842,23 @@ const qWhen = q => (q.at&&q.at.toDate)
   ? q.at.toDate().toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',
       hour:'2-digit',minute:'2-digit'}) : '방금';
 
+const plusDays = n => { const d = new Date(Date.now() + n * 864e5);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 function queueRows(kind){
-  const rows = QUEUE.filter(q=>q.kind===kind);
-  if(!rows.length) return '<div class="empty" style="padding:10px 0">담은 항목이 없습니다</div>';
+  // Ideas 처리 기록 — 담기와 Stage 변경. 7일 지난 완료는 접고, 대기·처리중·실패는 늘 편다
+  const kinds = kind === 'idea' ? ['idea', 'stage'] : [kind];
+  const rows = QUEUE.filter(q => kinds.indexOf(q.kind) >= 0);
+  if(!rows.length) return '<div class="empty" style="padding:10px 0">처리 기록이 없습니다</div>';
+  const old = q => q.status === 'done' && q.at && q.at.toDate && (Date.now() - q.at.toDate().getTime()) > 7 * 864e5;
+  const fresh = rows.filter(q => !old(q)), past = rows.filter(old);
+  return qrowsHTML(fresh) + (past.length ? '<details class="unw"><summary>지난 처리 ' + past.length + '건</summary>' + qrowsHTML(past) + '</details>' : '');
+}
+function qrowsHTML(rows){
   return rows.map(q=>{
     const [lb,cls] = QLBL[q.status]||QLBL.pending;
     return '<div class="qrow"><span class="evd">'+esc(qWhen(q))+'</span>'+
-      '<span style="flex:1;min-width:120px">'+esc(q.title||q.target||q.company||'—')+'</span>'+
+      '<span style="flex:1;min-width:120px">'+esc(q.title||q.target||q.company||'—')+
+        (q.kind==='stage' ? ' <em style="font-style:normal;color:var(--mut);font-family:\'JetBrains Mono\',monospace;font-size:10.5px">→ '+esc(STG_EN[q.stage]||q.stage)+'</em>' : '')+'</span>'+
       '<span class="qs '+cls+'">'+lb+'</span>'+
       (q.result_path?'<a class="ab" style="padding:3px 9px" href="'+obs(q.result_path)+'">노트 →</a>':'')+
       '<button class="ab" style="padding:3px 9px;opacity:.6" data-qdel="'+esc(q.id)+'" data-qst="'+esc(q.status||'')+'">지움</button>'+
@@ -1853,84 +1915,103 @@ function paneDealIdea(){
     ' <span style="font-weight:400;color:var(--mut);letter-spacing:0">— '+
     esc(day)+' · 기사 '+(today[0].n_articles||'?')+'건 기준</span></b><span>체크하면 vault 연결을 찾아 저장</span></div>'+
     today.map(row).join('')+'</div>'+
-    (kept.length?'<div class="lbl">다른 날짜에서 저장한 것</div><div class="card">'+
+    (false?'<div class="lbl">다른 날짜에서 저장한 것</div><div class="card">'+
       kept.slice(0,30).map(x=>'<div class="di-k" data-day="'+esc(x.date)+'" style="cursor:pointer"><span><span class="ang" style="font-size:10px;color:#c9a14a;border:1px solid #4a3d22;padding:1px 6px;border-radius:4px;margin-right:6px">'+
         esc(x.angle)+'</span>'+esc(x.title||x.target)+'</span><span>'+esc(x.date)+'</span></div>').join('')+'</div>':'')+
     '<div class="lbl">직접 담기</div>';
 }
 /* ── Ideas 탭 ─────────────────────────────────── */
 let ideaPrefill = '', ideaAngle = '';
-let pipeSheet = false;   // PIPELINE 칸 시트. 스캔 탭에서도 열려야 해서 render() 밖에서 그린다.
+let ideaPeKey = '';   // Watchlist 의 PE 자산에서 + Idea 로 넘어왔으면 그 키 — 담기 성공 시 st='idea'
 
-/* -- Pipeline 시트 -- 7. Work/93. Origination 의 살아 있는 영업 각 ---------- */
+/* -- Watchlist 통합 -- Origination(93. Origination) + 관심 자산(PE·상장사) ---------- */
 const PANG = {'sell-side':'매각주관', 'buy-side':'인수자문', financing:'인수금융', valuation:'밸류에이션', other:'기타'};
-const PSTG = {idea:'아이디어', contacted:'컨택', meeting:'미팅', proposal:'제안', mandate:'수임', parked:'보류', dead:'종료'};
-const PCNF = {high:'확신 상', mid:'확신 중', low:'확신 하'};
+const STG_EN = {idea:'Idea', contacted:'Contacted', meeting:'Meeting', proposal:'Proposal', mandate:'Mandate', parked:'Parked', dead:'Dead'};
+const STG_OUT = ['mandate', 'parked', 'dead'];   // 고르면 목록에서 빠지는 단계
 const VAULT_NAME = 'Obsidian BU - Shawn';
+const ogStage = x => (STATE['og|' + x.t] && STATE['og|' + x.t].stage) || x.st || 'idea';
+const origLive = () => ((DATA && DATA.orig && DATA.orig.items) || []).filter(x => STG_OUT.indexOf(ogStage(x)) < 0);
+const md = d => d ? String(d).slice(5, 10).replace('-', '.') : '';
 
-function pipeRow(x, today){
-  const late = x.due && x.due < today;
-  const dd = x.due ? Math.round((new Date(x.due) - new Date(today)) / 864e5) : null;
-  const dl = dd == null ? '' : (dd < 0 ? 'D+' + (-dd) : (dd === 0 ? 'D-day' : 'D-' + dd));
-  const ch = [];
+function wOrigRow(x){
+  const st = ogStage(x);
+  const ch = ['<button class="stg" data-stg="' + esc(x.t) + '">' + (STG_EN[st] || st) + '</button>'];
   if(x.an) ch.push('<span class="dch k">' + esc(PANG[x.an] || x.an) + '</span>');
-  ch.push('<span class="dch">' + esc(PSTG[x.st] || x.st) + '</span>');
   if(x.cp) ch.push('<span class="dch">' + esc(x.cp) + '</span>');
   if(x.sec) ch.push('<span class="dch">' + esc(x.sec) + '</span>');
-  if(x.cf) ch.push('<span class="dch">' + esc(PCNF[x.cf] || x.cf) + '</span>');
   const uri = 'obsidian://open?vault=' + encodeURIComponent(VAULT_NAME) +
     '&file=' + encodeURIComponent('7. Work/93. Origination/' + x.t);
-  return '<div class="prow" data-prow="1">' +
-    '<div class="pnm">' + esc(x.tg || x.t) + '</div>' +
-    '<div class="pdue' + (late ? ' late' : '') + '">' + (x.due ? esc(x.due.slice(2)) : '기한 없음') +
-      (dl ? '<small>' + dl + '</small>' : '') + '</div>' +
-    '<div class="pchips">' + ch.join('') + '</div>' +
-    (x.na ? '<div class="pnext"><b>다음</b> ' + esc(x.na) + '</div>' : '<div class="pnext" style="opacity:.45">다음 행동 미기재</div>') +
-    '<div class="pmore">' + (x.tr ? '<div><b>왜 지금</b> ' + esc(x.tr) + '</div>' : '') +
-      '<div style="margin-top:4px;display:flex;gap:12px;flex-wrap:wrap">' +
-        (x.cr ? '<span style="font-size:11px;color:var(--dim)">등록 ' + esc(x.cr) + '</span>' : '') +
-        '<a href="' + uri + '">노트 열기 (Obsidian)</a></div></div>' +
-    '</div>';
+  let h = '<div class="wrow">' +
+    '<div class="wnm">' + esc(x.tg || x.t) + '</div>' +
+    '<div class="wtags">' + ch.join('') + '</div>' +
+    (x.na ? '<div class="wnx"><b>다음</b> ' + esc(x.na) + '</div>' : '<div class="wnx miss">다음 행동 미기재</div>') +
+    '<div class="wacts">' + (x.cr ? '<span class="wreg">' + md(x.cr) + ' 등록</span>' : '') +
+      '<a class="ab" href="' + uri + '">노트</a></div>';
+  if(STG_OPEN === x.t){
+    h += '<div class="pick"><span class="lb">Stage</span>' +
+      Object.keys(STG_EN).map(k => '<button class="' + (k === st ? 'on' : (STG_OUT.indexOf(k) >= 0 ? 'out' : '')) +
+        '" data-stset="' + k + '" data-stt="' + esc(x.t) + '">' + STG_EN[k] + '</button>').join('') +
+      '<span class="hint">점선은 목록에서 빠지는 단계입니다. 누르면 PC가 노트의 stage 를 고치고 이력에 날짜를 남깁니다.</span></div>';
+  }
+  return h + '</div>';
 }
 
-function sheetPipe(){
-  if(!pipeSheet || !DATA || !DATA.orig) return '';
-  const o = DATA.orig, items = o.items || [], today = todayStr();
-  const d7 = new Date(new Date(today).getTime() + 7 * 864e5).toISOString().slice(0, 10);
-  const g = {late:[], week:[], later:[], none:[]};
-  for(const x of items){
-    if(!x.due) g.none.push(x);
-    else if(x.due < today) g.late.push(x);
-    else if(x.due <= d7) g.week.push(x);
-    else g.later.push(x);
+function wPeRow(x, off){
+  const ch = ['<span class="dch src">PE</span>'];
+  if(x.fund) ch.push('<span class="dch">' + esc(x.fund) + '</span>');
+  if(x.stake != null && x.stake !== '') ch.push('<span class="dch k">지분 ' + esc(x.stake) + '%</span>');
+  if(x.val) ch.push('<span class="dch k">' + Number(x.val).toLocaleString() + '억</span>');
+  if(off){ if(x.at) ch.push('<span class="dch">' + md(x.at) + ' 등록</span>');
+           ch.push('<span class="dch k">' + md(x.off_at) + ' 해제</span>'); }
+  return '<div class="wrow">' +
+    '<div class="wnm">' + esc(x.n) + (x.gp ? '<small>' + esc(x.gp) + '</small>' : '') + '</div>' +
+    '<div class="wmet">' + (x.hy != null ? '<b>' + x.hy + '년</b>보유' : '') + '</div>' +
+    '<div class="wtags">' + ch.join('') + '</div>' +
+    '<div class="wnx' + (x.ang ? '' : ' miss') + '">' + esc(x.ang || '메모 없음') + '</div>' +
+    '<div class="wacts">' + (off
+      ? '<button class="ab" data-pere="' + esc(x.k) + '">다시 Watchlist</button>'
+      : (x.at ? '<span class="wreg">' + md(x.at) + ' 등록</span>' : '') +
+        '<button class="ab p" data-idea2="' + esc(x.n) + '" data-ang="' + esc(x.ang || '') + '" data-pk="' + esc(x.k) + '">+ Idea</button>' +
+        '<button class="ab" style="color:var(--mut)" data-pex="' + esc(x.k) + '">해제</button>') +
+    '</div></div>';
+}
+
+function drawWH(){
+  const m = $('wh'); if(!m) return;
+  const q = (($('q') && $('q').value) || '').trim().toLowerCase();
+  const hit = s => !q || String(s || '').toLowerCase().includes(q);
+  const og = origLive().filter(x => hit(x.tg + ' ' + x.t + ' ' + x.cp));
+  const pe = peWatch().filter(x => hit(x.n + ' ' + x.gp)), po = peOff().filter(x => hit(x.n + ' ' + x.gp));
+  const nco = (DATA.companies || []).filter(r => ['watch', 'live'].indexOf(stOf(r.c)) >= 0).length;
+  const F = [['all', '전체', origLive().length + peWatch().length + nco], ['orig', 'Origination', origLive().length],
+             ['pe', 'PE 자산', peWatch().length], ['co', '상장사', nco]];
+  let h = '<div class="chips wf">' + F.map(f => '<button class="chip' + (WF === f[0] ? ' on' : '') + '" data-wf="' + f[0] + '">' +
+    f[1] + '<i>' + f[2] + '</i></button>').join('') + '</div>';
+  if(WF === 'all' || WF === 'orig'){
+    h += '<div class="wsec wo"><div class="wsech"><b>Origination</b><em>' + og.length + '</em><span>93. Origination · 최근 등록 순</span></div>' +
+      '<div class="whd"><span>대상</span><span>Stage · 유형 · 상대</span><span>다음 행동</span><span></span></div>' +
+      (og.length ? og.map(wOrigRow).join('') : '<div class="empty" style="padding:10px 0">진행 중인 Origination 이 없습니다</div>') + '</div>';
   }
-  const grp = (k, t, sub) => g[k].length
-    ? '<div class="pgh' + (k === 'late' ? ' late' : '') + '"><i>' + t + '</i>' + g[k].length +
-      (sub ? '<em style="font-style:normal;margin-left:auto;letter-spacing:0">' + sub + '</em>' : '') + '</div>' +
-      g[k].map(x => pipeRow(x, today)).join('')
-    : '';
-  return '<div class="shbg" data-shx="1"></div><div class="sheet">' +
-    '<div class="psh"><b>Pipeline</b><em>7. Work / 93. Origination</em>' +
-      '<button class="btn xs" data-shx="1">닫기</button></div>' +
-    '<div style="font-size:11.5px;color:var(--mut);margin-bottom:4px">진행 중인 기회 ' + o.n +
-      (o.late ? ' · 기한 경과 ' + o.late : '') + ' · 행을 누르면 근거와 노트 링크</div>' +
-    (items.length ? '' : '<div class="pempty">93. Origination 에 진행 중인 기회가 없습니다.</div>') +
-    grp('late', '기한 경과', '기한이 없으면 죽는다') +
-    grp('week', '7일 내', '') +
-    grp('later', '이후', '') +
-    grp('none', '기한 없음', '') +
-    '</div>';
+  if(WF === 'all' || WF === 'pe'){
+    h += '<div class="wsec wp"><div class="wsech"><b>관심 자산</b><em>' + pe.length + '</em><span>PE 포트폴리오 · 보유 긴 순</span></div>' +
+      '<div class="whd"><span>자산</span><span>보유</span><span>출처</span><span>메모</span><span></span></div>' +
+      (pe.length ? pe.map(x => wPeRow(x, false)).join('')
+                 : '<div class="empty" style="padding:10px 0">Deals 의 자산 행에서 Watchlist 를 누르면 여기에 모입니다</div>') +
+      (po.length ? '<details class="unw"><summary>해제한 자산 ' + po.length + '</summary>' + po.map(x => wPeRow(x, true)).join('') + '</details>' : '') +
+      '</div>';
+  }
+  m.innerHTML = h;
 }
 
 /* -- Exit 검토 시트 -- 보유 5년+ 미회수 자산 전수. 검토 = Watchlist 등록 ---------- */
 let exitSheet = false, exitQ = '';
-const exitDone = () => peWatch().filter(x => (x.hy || 0) >= 5).length;
+const exitDone = () => peSeen().filter(x => (x.hy || 0) >= 5).length;
 function sheetExit(){
   if(!exitSheet) return '';
   if(!DEALS){ loadDeals().then(drawPipe); return '<div class="shbg" data-shx="1"></div><div class="sheet"><div class="load">딜 원장을 받는 중…</div></div>'; }
   let rows = DEALS.exitq || [];
   const tot = rows.length;
-  const on = r => !!(STATE[peKey(r[0], r[1][0])] && STATE[peKey(r[0], r[1][0])].st === 'watch');
+  const on = r => { const v = STATE[peKey(r[0], r[1][0])]; return !!(v && ['watch', 'off', 'idea'].indexOf(v.st) >= 0); };
   const q = exitQ.trim().toLowerCase();
   if(q) rows = rows.filter(r => (r[0] + ' ' + r[1][0] + ' ' + (r[1][5] || '')).toLowerCase().includes(q));
   const todo = rows.filter(r => !on(r)), done = rows.filter(on);
@@ -1950,10 +2031,15 @@ function sheetExit(){
     '</div>';
 }
 
+function goWatch(){
+  TAB = 'watch'; document.querySelectorAll('.tb').forEach(x => x.classList.toggle('on', x.dataset.t === 'watch'));
+  kpi(); render(); window.scrollTo(0, 0);
+}
+
 function drawPipe(){
   const m = $('pipesh'); if(!m) return;
-  m.innerHTML = sheetPipe() + sheetExit();
-  document.body.style.overflow = (pipeSheet || exitSheet) ? 'hidden' : '';
+  m.innerHTML = sheetExit();
+  document.body.style.overflow = exitSheet ? 'hidden' : '';
 }
 function paneIdea(){
   if(ideaPrefill){ COMBO['id-t']=ideaPrefill; }
@@ -1965,14 +2051,14 @@ function paneIdea(){
       '<textarea id="id-a" placeholder="왜 지금 이 회사인가">'+esc(ideaAngle||'')+'</textarea></div>'+
     '<div class="row2">'+
       '<div class="fr"><label>stage</label><select id="id-s">'+
-        ['idea','contacted','meeting','proposal','dropped']
-          .map(x=>'<option>'+x+'</option>').join('')+'</select></div>'+
+        ['idea','contacted','meeting','proposal']
+          .map(x=>'<option value="'+x+'">'+STG_EN[x]+'</option>').join('')+'</select></div>'+
       '<div class="fr"><label>due <em>필수</em></label>'+
-        '<input id="id-d" type="date" value="'+todayStr()+'"></div></div>'+
+        '<input id="id-d" type="date" value="'+plusDays(14)+'"></div></div>'+
     '<div class="acts" style="border:none;padding:0"><button class="btn p" id="id-go">큐에 담기</button>'+
       '<span id="id-msg" style="font-size:11px;color:var(--mut);align-self:center"></span></div>'+
   '</div>'+
-  '<div class="lbl">담은 항목</div><div class="card">'+queueRows('idea')+'</div>'+
+  '<div class="lbl">처리 기록</div><div class="card">'+queueRows('idea')+'</div>'+
   '<div class="ft" style="margin:0;border:none">담기는 즉시 저장되고, PC의 Toolbox가 '+
   '<code>origination_idea</code> 로직(중복 검사 · 대상 노트 실존 확인 · due 강제)을 태운 뒤 '+
   '<code>7. Work/93. Origination/</code> 에 md를 만듭니다.</div>';
@@ -2385,12 +2471,13 @@ function dealLine(d, o){
                  inf.fund && !GEN_FUND[inf.fund] ? '펀드 ' + inf.fund : '',
                  inf.stake != null ? '지분 ' + inf.stake + '%' : '',
                  val ? '금액 ' + Number(val).toLocaleString() + '억' : ''].filter(Boolean).join(' · ');
-    const wk = peKey(o.gp, d[0]), won = !!(STATE[wk] && STATE[wk].st === 'watch');
+    const wk = peKey(o.gp, d[0]), wv = STATE[wk] || {}, won = wv.st === 'watch' || wv.st === 'idea';
     const btns =
       (!closed ? '<button class="ab' + (won ? ' on' : ' p') + '" data-pew="' + esc(d[0]) + '" data-gp="' + esc(o.gp || '') +
         '" data-hy="' + (hy != null ? hy : '') + '" data-fund="' + esc(inf.fund && !GEN_FUND[inf.fund] ? inf.fund : '') +
         '" data-stake="' + (inf.stake != null ? inf.stake : '') + '" data-val="' + (val || '') +
-        '" data-ang="' + esc(ang) + '">' + (won ? 'Watchlist 등록됨' : 'Watchlist') + '</button>' : '') +
+        '" data-ang="' + esc(ang) + '">' + (wv.st === 'idea' ? 'Origination 등록됨' : (won ? 'Watchlist 등록됨' :
+          'Watchlist' + (wv.st === 'off' ? ' · 해제 ' + md(wv.off_at) : ''))) + '</button>' : '') +
       (did ? '<button class="ab" data-pc="' + esc(did) + '" data-pcn="' + esc(d[0]) + '">' +
              (ask ? '메모 수정' : '매각희망가 · 메모') + '</button>' : '');
     if(btns) h += '<div class="dacts">' + btns + '</div>';
@@ -4061,7 +4148,9 @@ function putForm(k){
 function render(){
   const scan = (TAB==='scan'||TAB==='watch');
   $('scanctl').style.display = scan?'':'none';
-  $('cnt').style.display = scan?'':'none';
+  // Watchlist 탭은 자체 필터 칩이 있다 — Screening 의 상태 필터·건수 줄은 숨긴다
+  $('cnt').style.display = (scan && TAB!=='watch')?'':'none';
+  if($('filts')) $('filts').style.display = TAB==='watch'?'none':'';
   $('list').style.display = scan?'':'none';
   $('more').style.display = (scan&&shown<view.length)?'':'none';
   if(scan){ $('panes').innerHTML=''; if(DATA) rebuild(); return; }
@@ -4114,9 +4203,9 @@ function kpi(){
   // 고정 4칸 — 내가 만든 상태 둘, 데이터가 알려주는 것 둘
   let fixed =
     (DATA.orig && DATA.orig.n != null
-      ? cell(DATA.orig.n, 'Pipeline', 'Origination' + (DATA.orig.late ? ' · 기한 경과 ' + DATA.orig.late : ''), true, 'data-kpi="pipe"')
+      ? cell(origLive().length, 'Pipeline', 'Origination', true, 'data-kpi="pipe"')
       : cell(n.live, 'Pipeline', '쿠킹 중', true)) +
-    cell(n.watch, 'Watchlist', '관심 등록', false, 'data-kpi="watch"') +
+    cell(n.watch + n.live + origLive().length, 'Watchlist', 'Origination + 관심 자산', false, 'data-kpi="watch"') +
     cell(exitDone() + '<span style="font-size:.55em;color:var(--dim)"> / ' + (D.exit || 0).toLocaleString() + '</span>',
          'Exit Due', '검토 / 보유 5년+', false, 'data-kpi="exit"') +
     cell(cdue, 'Contact Due', '목표 주기 초과', false, 'data-kpi="cdue"');
@@ -4166,7 +4255,7 @@ function kpi(){
   if(ks) ks.innerHTML = [...$('kpi').children].map(c =>
     '<span' + (c.classList.contains('hi') ? ' class="hi"' : '') + '><b>' + c.querySelector('b').textContent + '</b>' +
     c.querySelector('i').textContent + '</span>').join('');
-  if(pipeSheet) drawPipe();
+  if(exitSheet) drawPipe();
   const ex = $('kpi2');
   if(ex){
     // 탭별 둘째 줄은 쓰이지 않아 내렸다 (2026-11-29). extra 계산은 남겨 둔다.
@@ -4228,7 +4317,9 @@ document.addEventListener('click', async e => {
         STATE[hit.c] = Object.assign({}, STATE[hit.c], {st:'watch'});
         saveState(); kpi();
       }
-      $('id-a').value=''; ideaAngle=''; $('id-msg').textContent='담았습니다'; }
+      if(ideaPeKey && STATE[ideaPeKey]){ STATE[ideaPeKey].st = 'idea'; STATE[ideaPeKey].idea_at = todayStr(); saveState(); kpi(); }
+      ideaPeKey = '';
+      $('id-a').value=''; ideaAngle=''; $('id-msg').textContent='담았습니다 — PC가 노트를 만들면 Watchlist Origination 에 뜹니다'; }
     catch(x){ $('id-msg').textContent='실패 — '+x.message; }
     $('id-go').disabled=false; return;
   }
