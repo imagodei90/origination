@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Work">
 <link rel="manifest" href="manifest.json">
 <title>Work</title>
-<link rel="icon" href="favicon.ico?v=20261129_0629" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_0629">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_0629">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_0629">
+<link rel="icon" href="favicon.ico?v=20261129_0639" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_0639">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_0639">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_0639">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -712,7 +712,7 @@ import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
 import { getStorage, ref as sref, uploadBytes, getDownloadURL }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
 
-const BUILD = '20261129_0629';
+const BUILD = '20261129_0639';
 const PAGE = 80;
 
 // Workout 과 같은 프로젝트. 계정이 하나라 큐도 하나로 둔다.
@@ -1912,9 +1912,9 @@ function sheetPipe(){
   return '<div class="shbg" data-shx="1"></div><div class="sheet">' +
     '<div class="psh"><b>Pipeline</b><em>7. Work / 93. Origination</em>' +
       '<button class="btn xs" data-shx="1">닫기</button></div>' +
-    '<div style="font-size:11.5px;color:var(--mut);margin-bottom:4px">살아 있는 영업 각 ' + o.n +
+    '<div style="font-size:11.5px;color:var(--mut);margin-bottom:4px">진행 중인 기회 ' + o.n +
       (o.late ? ' · 기한 경과 ' + o.late : '') + ' · 행을 누르면 근거와 노트 링크</div>' +
-    (items.length ? '' : '<div class="pempty">93. Origination 에 살아 있는 각이 없습니다.</div>') +
+    (items.length ? '' : '<div class="pempty">93. Origination 에 진행 중인 기회가 없습니다.</div>') +
     grp('late', '기한 경과', '기한이 없으면 죽는다') +
     grp('week', '7일 내', '') +
     grp('later', '이후', '') +
@@ -1961,7 +1961,7 @@ function paneIdea(){
     '<div class="fr"><label>대상 <em>타이핑하면 '+
       (ENT?ENT.items.length.toLocaleString():'—')+'곳에서 걸러집니다</em></label>'+
       comboHTML('id-t','회사·기관 이름')+'</div>'+
-    '<div class="fr"><label>각 · 아이디어 <em>메모 수준이어도 됩니다 — PC가 다듬습니다</em></label>'+
+    '<div class="fr"><label>아이디어 <em>메모 수준이어도 됩니다 — PC가 다듬습니다</em></label>'+
       '<textarea id="id-a" placeholder="왜 지금 이 회사인가">'+esc(ideaAngle||'')+'</textarea></div>'+
     '<div class="row2">'+
       '<div class="fr"><label>stage</label><select id="id-s">'+
@@ -4114,7 +4114,7 @@ function kpi(){
   // 고정 4칸 — 내가 만든 상태 둘, 데이터가 알려주는 것 둘
   let fixed =
     (DATA.orig && DATA.orig.n != null
-      ? cell(DATA.orig.n, 'Pipeline', '영업 각' + (DATA.orig.late ? ' · 기한 경과 ' + DATA.orig.late : ''), true, 'data-kpi="pipe"')
+      ? cell(DATA.orig.n, 'Pipeline', 'Origination' + (DATA.orig.late ? ' · 기한 경과 ' + DATA.orig.late : ''), true, 'data-kpi="pipe"')
       : cell(n.live, 'Pipeline', '쿠킹 중', true)) +
     cell(n.watch, 'Watchlist', '관심 등록', false, 'data-kpi="watch"') +
     cell(exitDone() + '<span style="font-size:.55em;color:var(--dim)"> / ' + (D.exit || 0).toLocaleString() + '</span>',
