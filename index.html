@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Work">
 <link rel="manifest" href="manifest.json">
 <title>Work</title>
-<link rel="icon" href="favicon.ico?v=20261128_0711" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261128_0711">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261128_0711">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261128_0711">
+<link rel="icon" href="favicon.ico?v=20261129_0613" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_0613">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_0613">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_0613">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -68,6 +68,20 @@ h1{font-size:26px;font-weight:600;margin:0 0 4px;letter-spacing:-0.03em}
   font-variant-numeric:tabular-nums}
 @media(max-width:540px){.kpi b{font-size:22px}}
 .kpi div.hi{border-color:var(--acc)}
+/* 폰·아이패드 — KPI 는 한 줄 요약으로 접고 누르면 연다 */
+.kpisum{display:none}
+@media(max-width:1100px){
+  .kpisum{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;cursor:pointer;margin:0 0 14px;
+    padding:10px 13px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+  .kpisum span{display:inline-flex;align-items:baseline;gap:5px;font:500 10px "JetBrains Mono","SF Mono",monospace;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+  .kpisum span b{font-size:15px;color:var(--fg);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .kpisum span.hi b{color:var(--acc)}
+  .kpisum::after{content:'\25BE';margin-left:auto;font-size:11px;color:var(--dim)}
+  body.kopen .kpisum::after{content:'\25B4'}
+  body:not(.kopen) #kpi, body:not(.kopen) #kpi2{display:none!important}
+  body.kopen .kpisum{margin-bottom:8px}
+}
 .kpi div.hi b{color:var(--acc)}
 .kpi em{font-style:normal;display:block;font-size:10.5px;color:var(--dim);margin-top:3px;
   font-family:"JetBrains Mono","SF Mono",ui-monospace,monospace}
@@ -666,6 +680,7 @@ a.btn{display:inline-block;text-decoration:none;color:var(--fg);line-height:1.2}
 </div>
 <p class="sub" id="hd">불러오는 중…</p>
 
+<div class="kpisum" id="kpisum" data-kfold="1"></div>
 <div class="kpi" id="kpi"></div>
 <div class="kpi kpi2" id="kpi2" style="display:none"></div>
 <div id="pipesh"></div>
@@ -697,7 +712,7 @@ import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
 import { getStorage, ref as sref, uploadBytes, getDownloadURL }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
 
-const BUILD = '20261128_0711';
+const BUILD = '20261129_0613';
 const PAGE = 80;
 
 // Workout 과 같은 프로젝트. 계정이 하나라 큐도 하나로 둔다.
@@ -1138,6 +1153,8 @@ document.addEventListener('click', async e => {
     if(pipeSheet){ pipeSheet = false; drawPipe(); return; }   // 스캔 탭에서는 render() 가 panes 를 비우므로 따로 닫는다
     render(); return; }
 
+  // 폰·아이패드 KPI 접기·펴기
+  if(e.target.closest('[data-kfold]')){ document.body.classList.toggle('kopen'); return; }
   // PIPELINE 칸 → 영업 각 목록 시트
   if(e.target.closest('[data-kpi="pipe"]')){ pipeSheet = true; drawPipe(); return; }
   const prow = e.target.closest('[data-prow]');
@@ -4099,6 +4116,11 @@ function kpi(){
             cell((D.mand || 0).toLocaleString(), 'Mandated', '주관사 확인');
   }
   $('kpi').innerHTML = fixed;
+  // 접힌 요약 — 고정 4칸의 숫자·이름만 한 줄로
+  const ks = $('kpisum');
+  if(ks) ks.innerHTML = [...$('kpi').children].map(c =>
+    '<span' + (c.classList.contains('hi') ? ' class="hi"' : '') + '><b>' + c.querySelector('b').textContent + '</b>' +
+    c.querySelector('i').textContent + '</span>').join('');
   if(pipeSheet) drawPipe();
   const ex = $('kpi2');
   if(ex){
