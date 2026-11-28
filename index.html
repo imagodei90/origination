@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Work">
 <link rel="manifest" href="manifest.json">
 <title>Work</title>
-<link rel="icon" href="favicon.ico?v=20261129_0626" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_0626">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_0626">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_0626">
+<link rel="icon" href="favicon.ico?v=20261129_0629" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_0629">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_0629">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_0629">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -712,7 +712,7 @@ import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
 import { getStorage, ref as sref, uploadBytes, getDownloadURL }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
 
-const BUILD = '20261129_0626';
+const BUILD = '20261129_0629';
 const PAGE = 80;
 
 // Workout 과 같은 프로젝트. 계정이 하나라 큐도 하나로 둔다.
@@ -1101,6 +1101,11 @@ document.addEventListener('input', e=>{
       render(); if(v && $('pq')){ $('pq').focus();
         $('pq').setSelectionRange(perQ.length, perQ.length); } }, 220);
     return; }
+  if(e.target.id === 'exq'){ exitQ = e.target.value;
+    clearTimeout(window.__exq);
+    window.__exq = setTimeout(() => { drawPipe(); const x = $('exq');
+      if(x){ x.focus(); x.setSelectionRange(exitQ.length, exitQ.length); } }, 250);
+    return; }
   if(e.target.id === 'dq'){ dealQ = e.target.value;
     clearTimeout(window.__dqt);
     window.__dqt = setTimeout(() => { const v = document.activeElement === $('dq');
@@ -1150,13 +1155,20 @@ document.addEventListener('click', async e => {
   // 시트 닫기
   // 시트는 여러 종류다. 하나라도 남겨 두면 닫기를 눌러도 그대로 다시 그려진다.
   if(e.target.closest('[data-shx]')){ cadSheet = null; pcSheet = null; logSheet = null; rvEdit = null; mgSheet = null; pkSheet = null; crSheet = null;
-    if(pipeSheet){ pipeSheet = false; drawPipe(); return; }   // 스캔 탭에서는 render() 가 panes 를 비우므로 따로 닫는다
+    if(pipeSheet || exitSheet){ pipeSheet = false; exitSheet = false; drawPipe(); return; }   // 스캔 탭에서는 render() 가 panes 를 비우므로 따로 닫는다
     render(); return; }
 
   // 폰·아이패드 KPI 접기·펴기
   if(e.target.closest('[data-kfold]')){ document.body.classList.toggle('kopen'); return; }
   // PIPELINE 칸 → 영업 각 목록 시트
   if(e.target.closest('[data-kpi="pipe"]')){ pipeSheet = true; drawPipe(); return; }
+  // EXIT DUE 칸 → 엑싯 검토 시트
+  if(e.target.closest('[data-kpi="exit"]')){ exitSheet = true; drawPipe(); return; }
+  // CONTACT DUE 칸 → Cadence 조직 보기, 경과순 (컨택 필요가 맨 위)
+  if(e.target.closest('[data-kpi="cdue"]')){
+    TAB = 'cad'; cadView = 'org'; cadFilt = 'over';
+    document.querySelectorAll('.tb').forEach(x => x.classList.toggle('on', x.dataset.t === 'cad'));
+    kpi(); render(); window.scrollTo(0, 0); return; }
   // WATCHLIST 칸 → Watchlist 탭
   if(e.target.closest('[data-kpi="watch"]')){
     TAB = 'watch'; document.querySelectorAll('.tb').forEach(x => x.classList.toggle('on', x.dataset.t === 'watch'));
@@ -1383,7 +1395,7 @@ document.addEventListener('click', async e => {
       if(pw.dataset.val !== '') STATE[k].val = Number(pw.dataset.val);
       pw.classList.add('on'); pw.classList.remove('p'); pw.textContent = 'Watchlist 등록됨';
     }
-    saveState(); kpi(); return; }
+    saveState(); kpi(); if(exitSheet) drawPipe(); return; }
   // Watchlist 탭의 PE 자산 해제
   const px = e.target.closest('[data-pex]');
   if(px){ if(!USER) return needLogin();
@@ -1910,10 +1922,38 @@ function sheetPipe(){
     '</div>';
 }
 
+/* -- Exit 검토 시트 -- 보유 5년+ 미회수 자산 전수. 검토 = Watchlist 등록 ---------- */
+let exitSheet = false, exitQ = '';
+const exitDone = () => peWatch().filter(x => (x.hy || 0) >= 5).length;
+function sheetExit(){
+  if(!exitSheet) return '';
+  if(!DEALS){ loadDeals().then(drawPipe); return '<div class="shbg" data-shx="1"></div><div class="sheet"><div class="load">딜 원장을 받는 중…</div></div>'; }
+  let rows = DEALS.exitq || [];
+  const tot = rows.length;
+  const on = r => !!(STATE[peKey(r[0], r[1][0])] && STATE[peKey(r[0], r[1][0])].st === 'watch');
+  const q = exitQ.trim().toLowerCase();
+  if(q) rows = rows.filter(r => (r[0] + ' ' + r[1][0] + ' ' + (r[1][5] || '')).toLowerCase().includes(q));
+  const todo = rows.filter(r => !on(r)), done = rows.filter(on);
+  const line = r => dealLine(r[1], {act: true, gp: r[0]}).replace('<div class="dnm">' + esc(r[1][0]),
+      '<div class="dnm">' + esc(r[1][0]) + '<small>' + esc(r[0]) + '</small>');
+  const cap = 120;
+  return '<div class="shbg" data-shx="1"></div><div class="sheet">' +
+    '<div class="psh"><b>Exit Due</b><em>보유 5년+ · 미회수 · 5%보고 제외</em>' +
+      '<button class="btn xs" data-shx="1">닫기</button></div>' +
+    '<div style="font-size:11.5px;color:var(--mut);margin-bottom:8px">검토 ' + exitDone() + ' / ' + tot +
+      ' · 검토 = Watchlist 등록. 행의 Watchlist 를 누르면 검토로 넘어갑니다.</div>' +
+    '<input id="exq" placeholder="자산·GP·섹터" value="' + esc(exitQ) + '" autocomplete="off" style="margin-bottom:6px">' +
+    (done.length ? '<div class="pgh"><i>검토함</i>' + done.length + '</div><div class="drows">' + done.map(line).join('') + '</div>' : '') +
+    '<div class="pgh"><i>미검토</i>' + todo.length + '<em style="font-style:normal;margin-left:auto;letter-spacing:0">보유 긴 순</em></div>' +
+    '<div class="drows">' + todo.slice(0, cap).map(line).join('') + '</div>' +
+    (todo.length > cap ? '<div class="cnt">외 ' + (todo.length - cap) + '건 — 검색으로 좁히세요</div>' : '') +
+    '</div>';
+}
+
 function drawPipe(){
   const m = $('pipesh'); if(!m) return;
-  m.innerHTML = sheetPipe();
-  document.body.style.overflow = pipeSheet ? 'hidden' : '';
+  m.innerHTML = sheetPipe() + sheetExit();
+  document.body.style.overflow = (pipeSheet || exitSheet) ? 'hidden' : '';
 }
 function paneIdea(){
   if(ideaPrefill){ COMBO['id-t']=ideaPrefill; }
@@ -4077,8 +4117,9 @@ function kpi(){
       ? cell(DATA.orig.n, 'Pipeline', '영업 각' + (DATA.orig.late ? ' · 기한 경과 ' + DATA.orig.late : ''), true, 'data-kpi="pipe"')
       : cell(n.live, 'Pipeline', '쿠킹 중', true)) +
     cell(n.watch, 'Watchlist', '관심 등록', false, 'data-kpi="watch"') +
-    cell((D.exit || 0).toLocaleString(), 'Exit Due', '보유 5년+') +
-    cell(cdue, 'Contact Due', '목표 주기 초과');
+    cell(exitDone() + '<span style="font-size:.55em;color:var(--dim)"> / ' + (D.exit || 0).toLocaleString() + '</span>',
+         'Exit Due', '검토 / 보유 5년+', false, 'data-kpi="exit"') +
+    cell(cdue, 'Contact Due', '목표 주기 초과', false, 'data-kpi="cdue"');
 
   // 탭별 한 줄 — 그 탭에서만 의미 있는 것
   let extra = '';
