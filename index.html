@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Work">
 <link rel="manifest" href="manifest.json">
 <title>Work</title>
-<link rel="icon" href="favicon.ico?v=20261129_0738" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_0738">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_0738">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_0738">
+<link rel="icon" href="favicon.ico?v=20261129_1638" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_1638">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_1638">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_1638">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -759,7 +759,7 @@ import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
 import { getStorage, ref as sref, uploadBytes, getDownloadURL }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
 
-const BUILD = '20261129_0738';
+const BUILD = '20261129_1638';
 const PAGE = 80;
 
 // Workout 과 같은 프로젝트. 계정이 하나라 큐도 하나로 둔다.
@@ -3455,6 +3455,13 @@ document.addEventListener('input', e => {
 const CAL_ROLE = /(대표님|대표|수석님|수석|팀장님|팀장|이사님|이사|부장님|부장|상무님|상무|전무|과장|차장|매니저|심사역|파트너|본부장|실장)$/;
 const CAL_TAIL = /(점심|저녁|통화|방문|미팅|논의|커피|식사|아침)$/;
 const calWday = d => { const t = new Date(d + 'T00:00:00'); return isNaN(t) ? '' : '일월화수목금토'[t.getDay()]; };
+/* 예정인가 — 저장된 future 필드가 아니라 날짜로 그때그때 센다.
+   cal_sync.py:279 가 변경 없는 행을 건너뛰어 future 는 첫 수집일 값으로 굳는다.
+   Toolbox calqueue_bridge._is_future() 와 같은 규칙 (오늘 = 지난 것). */
+const calToday = () => { const d = new Date(); return d.getFullYear() + '-' +
+  String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const calFut = r => /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || '').trim())
+  ? String(r.date).trim() > calToday() : !!r.future;
 const calById = id => (CAL || []).find(x => x.id === id);
 const calOpen = () => (CAL || []).filter(r => r.status === 'open');
 const calName = p => p.name || p.raw || String(p.t || '').replace(CAL_ROLE, '').replace(CAL_TAIL, '').trim();
@@ -3467,10 +3474,10 @@ function calDefault(){
 }
 function calRows(){
   let r = calOpen();
-  if(calFilt === 'past') r = r.filter(x => !x.future);
-  if(calFilt === 'next') r = r.filter(x => x.future);
+  if(calFilt === 'past') r = r.filter(x => !calFut(x));
+  if(calFilt === 'next') r = r.filter(x => calFut(x));
   if(calFilt === 'skip') r = (CAL || []).filter(x => x.status === 'skip');
-  return r.slice().sort((a, b) => (a.future - b.future) || (a.future ? (a.date < b.date ? -1 : 1) : (a.date > b.date ? -1 : 1)));
+  return r.slice().sort((a, b) => (calFut(a) - calFut(b)) || (calFut(a) ? (a.date < b.date ? -1 : 1) : (a.date > b.date ? -1 : 1)));
 }
 function calCard(r){
   const on = !!(calSel && calSel[r.id]), cid = 'cal-c-' + r.id;
@@ -3492,7 +3499,7 @@ function calCard(r){
     '<div class="h"><span class="ck' + (on ? ' on' : '') + '" data-calck="' + esc(r.id) + '"></span>' +
       '<span class="t">' + esc(r.title) + '</span>' +
       '<span class="kd" data-calkind="' + esc(r.id) + '">' + (KLBL[r.kind || 'meet'] || r.kind) + '</span>' +
-      '<span class="d">' + esc(r.date) + ' (' + calWday(r.date) + ')' + (r.time ? ' ' + esc(r.time) : '') + (r.future ? ' · 예정' : '') + '</span></div>' +
+      '<span class="d">' + esc(r.date) + ' (' + calWday(r.date) + ')' + (r.time ? ' ' + esc(r.time) : '') + (calFut(r) ? ' · 예정' : '') + '</span></div>' +
     '<div class="row"><span class="lb">상대</span><div class="combo" data-combo="' + cid + '"><input id="' + cid + '" value="' + esc(cval) + '" placeholder="상대 (회사·기관)" autocomplete="off"><ul id="' + cid + '-l"></ul></div>' +
       (cval && !isEnt ? '<span class="srcx">정식 아님</span>' : '') + '</div>' +
     (ppl ? '<div class="row"><span class="lb">인물</span>' + ppl + '</div>' : '') +
@@ -3507,7 +3514,7 @@ function calCard(r){
 function rvCalView(){
   calDefault();
   const all = calOpen(), rows = calRows();
-  const CH = [['all','전체',all.length],['past','지난',all.filter(x => !x.future).length],['next','예정',all.filter(x => x.future).length],['skip','건너뜀',(CAL || []).filter(x => x.status === 'skip').length]];
+  const CH = [['all','전체',all.length],['past','지난',all.filter(x => !calFut(x)).length],['next','예정',all.filter(x => calFut(x)).length],['skip','건너뜀',(CAL || []).filter(x => x.status === 'skip').length]];
   let h = '<div class="chips" style="margin-bottom:9px">' + CH.map(c => '<div class="chip' + (calFilt === c[0] ? ' on' : '') + '" data-calf="' + c[0] + '">' + c[1] + ' ' + c[2] + '</div>').join('') + '</div>' +
     '<div class="cnt" style="margin:0 0 8px">구글 캘린더에서 추린 일정입니다. 상대·인물·종류를 고치고 체크한 것만 기록됩니다. 지난 일정은 기록, 앞의 일정은 예정으로 들어갑니다. 종류는 눌러서 바꿉니다.</div>';
   if(!rows.length) return h + '<div class="empty">없습니다.</div>';
@@ -3542,7 +3549,7 @@ async function approveCal(){
       logId = 'gcal_' + r.id;
       const xy = resolveXY(r.loc || '', 'ETC', company), kind = r.kind || 'meet';
       ops.push({ref: logRef(logId), data:{company:company, title:(company || names.slice(0, 3).join(', ')), date:r.date, zone:'ETC', zone_etc:'', attendees:names.join(', '),
-        note:'', mode:'text', people:names, kind:kind, weight:(KW[kind] || 1), status:(r.future ? 'planned' : 'done'),
+        note:'', mode:'text', people:names, kind:kind, weight:(KW[kind] || 1), status:(calFut(r) ? 'planned' : 'done'),
         place:r.loc || '', x:xy[0], y:xy[1], src:xy[2], origin:'gcal', gcal_id:r.id, gcal_title:r.title, at:serverTimestamp()}});
       chg.push({col:'field_notes', id:logId, before:null});
     }
