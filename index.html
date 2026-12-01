@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Work">
 <link rel="manifest" href="manifest.json">
 <title>Work</title>
-<link rel="icon" href="favicon.ico?v=20261129_1638" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261129_1638">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261129_1638">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261129_1638">
+<link rel="icon" href="favicon.ico?v=20261201_1825" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261201_1825">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261201_1825">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=20261201_1825">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -759,7 +759,7 @@ import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
 import { getStorage, ref as sref, uploadBytes, getDownloadURL }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
 
-const BUILD = '20261129_1638';
+const BUILD = '20261201_1825';
 const PAGE = 80;
 
 // Workout 과 같은 프로젝트. 계정이 하나라 큐도 하나로 둔다.
@@ -1453,6 +1453,10 @@ document.addEventListener('click', async e => {
     const v = STATE[px.dataset.pex]; if(v){ v.st = 'off'; v.off_at = todayStr(); }
     saveState(); kpi(); drawWH(); return; }
 
+  // Deals GP 범위 — 전체 / 삼성증권 기출자 GP
+  const lf = e.target.closest('[data-lpf]');
+  if(lf){ dealLp = lf.dataset.lpf === '1'; try{ localStorage.setItem('dealLp', dealLp ? '1' : ''); }catch(_){}
+    dealOpen = null; render(); return; }
   // Deals 모드 칩
   const dm = e.target.closest('[data-dm]');
   if(dm){ dealMode = dm.dataset.dm; dealOpen = null; render(); return; }
@@ -2546,6 +2550,7 @@ function gpCard(g){
   return h + '</div>';
 }
 
+let dealLp = (() => { try{ return localStorage.getItem('dealLp') === '1'; }catch(_){ return false; } })();
 function paneDeal(){
   if(!DEALS) { loadDeals().then(() => { if(TAB === 'deal') render(); });
     return '<div class="load">딜 원장을 받는 중…</div>'; }
@@ -2567,6 +2572,8 @@ function paneDeal(){
   let body = '';
   if(dealMode === 'gp'){
     let rows = DEALS.gp;
+    const nLp = rows.filter(g => g.lp).length;
+    if(dealLp) rows = rows.filter(g => g.lp);
     if(q) rows = rows.filter(g => (g.n + ' ' + (g.e||'')).toLowerCase().includes(q));
     // 정렬 — 서버 기본(최장 보유)을 포함해 사용자가 고른다
     const nd = g => (g.need || []).length, dn = g => (g.d || []).length;
@@ -2583,7 +2590,10 @@ function paneDeal(){
     rows = rows.slice().sort(SRT[dealSort] || SRT.mx);
     const SL = [['mx','최장 보유'],['need','엑싯 필요'],['n','딜 수'],['amt','약정'],['pc','펀드 수'],
                 ['ex','회수 건'],['med','회수 중앙값'],['name','이름']];
-    body = '<div class="chips srt"><span>정렬</span>' +
+    body = (nLp ? '<div class="chips srt"><span>범위</span>' +
+      '<div class="chip' + (!dealLp ? ' on' : '') + '" data-lpf="0">전체</div>' +
+      '<div class="chip' + (dealLp ? ' on' : '') + '" data-lpf="1">기출자 ' + nLp + '</div></div>' : '') +
+      '<div class="chips srt"><span>정렬</span>' +
       SL.map(x => '<div class="chip' + (dealSort === x[0] ? ' on' : '') + '" data-ds="' + x[0] + '">' + x[1] + '</div>').join('') +
       '</div>';
     body += rows.slice(0, 80).map(gpCard).join('') ||
