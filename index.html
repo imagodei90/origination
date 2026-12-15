@@ -24,6 +24,7 @@
   --bg:#0a0a0a; --card:#111114; --card2:#18181b;
   --fg:#fafafa; --mut:#71717a; --dim:#52525b; --bd:#1f1f23; --hair:#1a1a1e;
   --acc:#1EA49D; --acc-fg:#0a0a0a;
+  --hy:#8C9FD9; --ku:#D9606F; --du:#4A9BE8;
   --map-bg:#0a0a0a; --map-land:#18181b; --map-bd:#2a2a30; --map-heat:#1EA49D;
   --map-ext:#050507; --map-ink:#fafafa; --map-sub:#71717a;
 }
@@ -31,6 +32,7 @@ html[data-m="light"]{
   --bg:#fafaf9; --card:#ffffff; --card2:#f4f4f5;
   --fg:#18181b; --mut:#71717a; --dim:#a1a1aa; --bd:#e4e4e7; --hair:#f4f4f5;
   --acc:#0F857E; --acc-fg:#ffffff;
+  --hy:#1D2C5B; --ku:#862633; --du:#00539B;
   --map-bg:#0f1113; --map-land:#1c1f22; --map-bd:#2e3238; --map-heat:#1EA49D;
   --map-ext:#08090b; --map-ink:#fafafa; --map-sub:#8b8f95;
 }
@@ -518,6 +520,12 @@ table.tt thead th:first-child{z-index:3}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:14px;
   margin-bottom:11px}
 .fr{margin-bottom:10px}
+.ud{padding-bottom:2px;background-repeat:no-repeat;background-position:0 100%;background-size:100% 2px}
+.edc{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}
+.edc span{font:600 11px "Inter",sans-serif;padding:3px 8px;border-radius:5px;border:1px solid currentColor}
+.edr{display:grid;grid-template-columns:76px 1fr 1fr;gap:6px;align-items:center;margin-bottom:6px}
+.edr b{font-size:11.5px;font-weight:600}
+.fr .edr input{padding:8px 9px}
 .fr label{display:block;font-size:10.5px;color:var(--mut);margin-bottom:4px;font-weight:600}
 .fr label em{font-style:normal;color:var(--dim);font-weight:400}
 .fr input,.fr select,.fr textarea{width:100%;padding:9px 11px;border:1px solid var(--bd);
@@ -759,7 +767,7 @@ import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
 import { getStorage, ref as sref, uploadBytes, getDownloadURL }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
 
-const BUILD = '20261212_1609';
+const BUILD = '20261216_0624';
 const PAGE = 80;
 
 // Workout 과 같은 프로젝트. 계정이 하나라 큐도 하나로 둔다.
@@ -1712,6 +1720,10 @@ document.addEventListener('click', async e => {
     const g = id => (sh.querySelector(id).value || '').trim();
     const o = {org:g('#pr-org'), role:g('#pr-role'), phone:g('#pr-phone'),
                mail:g('#pr-mail'), memo:g('#pr-memo'), tags:g('#pr-tags'),
+               edu: EDU.map(d => { const yi = sh.querySelector('[data-edy="' + d[0] + '"]'), mi = sh.querySelector('[data-edm="' + d[0] + '"]');
+                 let y = yi ? yi.value.trim() : '', m = mi ? mi.value.trim() : '';
+                 if(!y && !m) return null; if(y === '-') y = '';
+                 return {s:d[0], y:y, m:m}; }).filter(Boolean),
                tier:(t && t.dataset.ptier) || null,
                target_wk: w ? +w.dataset.pwk : defWk(),
                unverified: false};   // 사람이 보고 저장했으니 더 이상 미확인이 아니다
@@ -2865,6 +2877,20 @@ function cadRow(r){
 /* ── 인물 ──────────────────────────────────────
    명함(person)은 사람의 속성만 들고, 컨택 횟수·최근일은 로그에서 계산한다.
    이력을 명함에 적게 두면 두 벌이 생기고 반드시 어긋난다. */
+/* 학연 — 한영외고(기수) · 고려대(학번·전공) · Duke(졸업연도·전공). 모르는 칸은 빼고 학교만 */
+const EDU = [['hy','한영외고','기','기수 예: 10'],['ku','고려대','학번','학번 예: 98'],['du','Duke','','졸업연도 예: 2009']];
+const eduLbl = e => { const d = EDU.find(x => x[0] === e.s); if(!d) return '';
+  const y = String(e.y || '').trim(), m = String(e.m || '').trim();
+  return [d[1], y ? (/^\d+$/.test(y) && d[2] ? y + d[2] : y) : '', m].filter(Boolean).join(' '); };
+const eduOf = c => (c && Array.isArray(c.edu)) ? c.edu.filter(e => EDU.some(x => x[0] === e.s)) : [];
+function eduLine(c){
+  const ed = eduOf(c); if(!ed.length) return '';
+  const cs = ed.map(e => 'var(--' + e.s + ')');
+  const g = cs.length === 1 ? cs[0] + ',' + cs[0] : cs.map((v,i) => v + ' ' + (i*100/cs.length) + '% ' + ((i+1)*100/cs.length) + '%').join(',');
+  return ' class="ud" style="background-image:linear-gradient(90deg,' + g + ')"';
+}
+const eduChips = c => { const ed = eduOf(c); return ed.length ? '<div class="edc">' +
+  ed.map(e => '<span style="color:var(--' + e.s + ')">' + esc(eduLbl(e)) + '</span>').join('') + '</div>' : ''; };
 const perOf = n => { const k = perKey(n); return (k && PER[k]) || {}; };
 
 /* ── 명함 ──────────────────────────────────────
@@ -3155,7 +3181,7 @@ function perRow(r){
   let h = '<div class="cdr' + (open ? ' op' : '') + (r.off ? ' tk' : '') + '" data-per="' + esc(r.name) + '">' +
     '<div class="cdr1">' + (perPick ? '<span class="ck' + (pk ? ' on' : '') + '"></span>' : '') + swatch(o) +
       (r.t1 ? '<span class="t1">T-1</span>' : '') +
-      '<b>' + esc(nameView(r.name).base) + '</b>' +
+      '<b' + eduLine(c) + '>' + esc(nameView(r.name).base) + '</b>' +
       (r.org || nameView(r.name).role ?
         '<span class="pog">' + esc(r.org || '') +
         (nameView(r.name).role ? (r.org ? ' · ' : '') + esc(nameView(r.name).role) : '') +
@@ -3172,7 +3198,7 @@ function perRow(r){
     '<div class="pb"><i style="width:' + pct + '%;opacity:' + (o || .3) + '"></i></div>');
   if(open){
     const cim = (c.cards && c.cards.length) ? c.cards[c.cards.length-1] : null;
-    h += '<div class="cdx"><div class="nc' + (c.name ? '' : ' dim') + '">' +
+    h += '<div class="cdx">' + eduChips(c) + '<div class="nc' + (c.name ? '' : ' dim') + '">' +
       (cim ? '<img class="cardimg th lg" style="float:right;margin:0 0 8px 10px" src="' +
         esc(cim.url) + '" alt="" data-cbig="' + esc(cim.url) + '">' : '') +
       '<div class="nch">' + esc(nameView(r.name).base) +
@@ -3927,6 +3953,12 @@ function sheetPer(){
     '<div class="fr"><label>메모</label><textarea id="pr-memo" rows="3" ' +
       'placeholder="어떻게 알게 됐는지, 관심사, 주의할 것">' + esc(c.memo || '') + '</textarea></div>' +
     fr('pr-tags', '태그', c.tags, '쉼표로 구분 — 예: PE, 조선·기계') +
+    '<div class="fr"><label>학연 <em>학교만 알면 첫 칸에 - 입력</em></label>' +
+      EDU.map(d => { const e = eduOf(c).find(x => x.s === d[0]) || {};
+        return '<div class="edr"><b style="color:var(--' + d[0] + ')">' + d[1] + '</b>' +
+          '<input data-edy="' + d[0] + '" placeholder="' + d[3] + '" value="' + esc(e.s ? (e.y || '-') : '') + '">' +
+          (d[0] === 'hy' ? '<span></span>' : '<input data-edm="' + d[0] + '" placeholder="전공" value="' + esc(e.m || '') + '">') + '</div>'; }).join('') +
+    '</div>' +
     '<div class="fr"><label>티어</label><div class="seg" id="pr-tier">' +
       '<div data-ptier="T1" class="' + (c.tier === 'T1' ? 'on' : '') + '">T-1 핵심</div>' +
       '<div data-ptier="" class="' + (!c.tier || (c.tier !== 'T1' && c.tier !== 'off') ? 'on' : '') + '">기본</div>' +
@@ -4021,7 +4053,7 @@ function paneCadPpl(){
   rows = (cadFilt === 'trash') ? dels : (cadFilt === 'off') ? offs : rows.filter(r => !r.off && !r.del);   // 추적 안 함·휴지통은 따로 본다
   const q = perQ.trim().toLowerCase();
   if(q) rows = rows.filter(r => { const c = r.card || {};
-    return [r.name, r.org, c.role, c.dept, c.memo, c.tags, c.mail].concat(c.aliases || []).concat(Object.keys(r.orgs || {}))
+    return [r.name, r.org, c.role, c.dept, c.memo, c.tags, c.mail].concat(eduOf(c).map(eduLbl)).concat(c.aliases || []).concat(Object.keys(r.orgs || {}))
       .some(v => v && String(v).toLowerCase().indexOf(q) >= 0); });
   if(cadFilt === 't1')   rows = rows.filter(r => r.t1);
   if(cadFilt === 'none') rows = rows.filter(r => r.st === 'none');
